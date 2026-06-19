@@ -5,12 +5,10 @@ import dayjs from 'dayjs'
 import styles from './index.module.scss'
 import { useLedgerStore } from '@/store/ledgerStore'
 import { stalls } from '@/data/stalls'
-import TierBar from '@/components/TierBar'
-import StatCard from '@/components/StatCard'
 import EmptyState from '@/components/EmptyState'
 
 const LedgerPage: React.FC = () => {
-  const { entries, tiers, getTotalStats, getAllStallSales } = useLedgerStore()
+  const { entries, getTotalStats, getAllStallSales } = useLedgerStore()
   const totalStats = getTotalStats()
   const allStallSales = getAllStallSales()
 

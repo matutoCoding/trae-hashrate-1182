@@ -59,7 +59,7 @@ const CounterCard: React.FC<CounterCardProps> = ({ counter, isRecommended, onCli
         <View className={styles.currentNumberRow}>
           <Text className={styles.currentLabel}>当前叫号</Text>
           <Text className={styles.currentNumber}>
-            {counter.currentNumber ? `A${counter.currentNumber}` : '--'}
+            {counter.currentNumber ? `${counter.prefix}${counter.currentNumber}` : '--'}
           </Text>
         </View>
 

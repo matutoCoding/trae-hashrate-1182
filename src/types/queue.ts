@@ -4,6 +4,7 @@ export interface Counter {
   id: string
   name: string
   number: number
+  prefix: string
   status: CounterStatus
   currentNumber: number | null
   waitingCount: number

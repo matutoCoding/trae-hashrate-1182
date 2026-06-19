@@ -5,7 +5,6 @@ import dayjs from 'dayjs'
 import styles from './index.module.scss'
 import { useQueueStore } from '@/store/queueStore'
 import StatCard from '@/components/StatCard'
-import CounterCard from '@/components/CounterCard'
 
 const CallingPage: React.FC = () => {
   const { counters, queueNumbers, callNextNumber, markAsServed, transferQueueNumber, toggleCounterStatus, refreshLoadBalance } = useQueueStore()

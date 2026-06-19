@@ -5,13 +5,15 @@ import classnames from 'classnames'
 import styles from './index.module.scss'
 import { useQueueStore } from '@/store/queueStore'
 import { useOrderStore } from '@/store/orderStore'
+import { useLedgerStore } from '@/store/ledgerStore'
 import { stalls } from '@/data/stalls'
 import CounterCard from '@/components/CounterCard'
 import QueueStatus from '@/components/QueueStatus'
 
 const QueuePage: React.FC = () => {
-  const { counters, queueNumbers, selectedStallId, loadBalanceResult, setSelectedStall, takeNewNumber } = useQueueStore()
+  const { counters, queueNumbers, loadBalanceResult, setSelectedStall, takeNewNumber } = useQueueStore()
   const { createOrder } = useOrderStore()
+  const { generateEntryFromOrder } = useLedgerStore()
   const [selectedStall, setSelectedStallLocal] = useState<string | null>(null)
 
   const myQueueNumbers = useMemo(() => {
@@ -36,6 +38,12 @@ const QueuePage: React.FC = () => {
       return
     }
 
+    const activeCounters = counters.filter(c => c.status !== 'offline')
+    if (activeCounters.length === 0) {
+      Taro.showToast({ title: '暂时没有可用取餐口', icon: 'none', duration: 2000 })
+      return
+    }
+
     const stall = stalls.find(s => s.id === selectedStall)
     if (!stall) return
 
@@ -56,7 +64,21 @@ const QueuePage: React.FC = () => {
       items: mockItems
     })
 
+    generateEntryFromOrder({
+      orderId: order.id,
+      orderNo: order.orderNo,
+      stallId: stall.id,
+      stallName: stall.name,
+      orderAmount: order.totalAmount,
+      currentSales: stall.monthlySales
+    })
+
     const queueNumber = takeNewNumber(stall.id, order.id)
+
+    if (!queueNumber) {
+      Taro.showToast({ title: '暂时没有可用取餐口', icon: 'none', duration: 2000 })
+      return
+    }
 
     Taro.showModal({
       title: '取号成功',
@@ -69,6 +91,8 @@ const QueuePage: React.FC = () => {
   }
 
   const recommendedCounterId = loadBalanceResult?.counterId
+  const hasActiveCounters = counters.some(c => c.status !== 'offline')
+  const canTakeNumber = !!selectedStall && hasActiveCounters
 
   return (
     <View className={styles.pageContainer}>
@@ -131,10 +155,10 @@ const QueuePage: React.FC = () => {
 
       <View className={styles.bottomAction}>
         <Button
-          className={classnames(styles.takeNumberBtn, !selectedStall && styles.disabled)}
+          className={classnames(styles.takeNumberBtn, !canTakeNumber && styles.disabled)}
           onClick={handleTakeNumber}
         >
-          {selectedStall ? '立即取号' : '请先选择档口'}
+          {!hasActiveCounters ? '暂无可用取餐口' : selectedStall ? '立即取号' : '请先选择档口'}
         </Button>
       </View>
     </View>

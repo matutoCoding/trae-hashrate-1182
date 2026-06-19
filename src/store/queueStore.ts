@@ -14,7 +14,7 @@ interface QueueStore {
   callNextNumber: (counterId: string) => void
   markAsServed: (queueNumberId: string) => void
   transferQueueNumber: (queueNumberId: string, targetCounterId: string) => void
-  takeNewNumber: (stallId: string, orderId: string) => QueueNumber
+  takeNewNumber: (stallId: string, orderId: string) => QueueNumber | null
   refreshLoadBalance: () => void
   toggleCounterStatus: (counterId: string) => void
 }
@@ -129,15 +129,18 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
     const { counters, queueNumbers } = get()
 
     const result = findOptimalCounter(counters, stallId)
-    const prefixMap: Record<string, string> = {
-      s1: 'A', s2: 'E', s3: 'F', s4: 'B', s5: 'D', s6: 'C'
+    if (!result.counterId) {
+      console.log('[QueueStore] 无可用取餐口，取号失败')
+      return null
     }
-    const prefix = prefixMap[stallId] || 'Z'
-
-    const stallNumbers = queueNumbers.filter(q => q.prefix === prefix)
-    const maxNumber = stallNumbers.reduce((max, q) => Math.max(max, q.number), 0)
 
     const counter = counters.find(c => c.id === result.counterId)
+    if (!counter) return null
+
+    const prefix = counter.prefix
+    const prefixNumbers = queueNumbers.filter(q => q.prefix === prefix)
+    const maxNumber = prefixNumbers.reduce((max, q) => Math.max(max, q.number), 0)
+
     const newNumber: QueueNumber = {
       id: `q${Date.now()}`,
       number: maxNumber + 1,
@@ -147,7 +150,7 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
       orderId,
       stallId,
       createdAt: Date.now(),
-      estimatedWaitTime: counter ? counter.avgWaitTime * (counter.waitingCount + 1) : 10
+      estimatedWaitTime: counter.avgWaitTime * (counter.waitingCount + 1)
     }
 
     const updatedCounters = counters.map(c => {
@@ -179,7 +182,7 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
   },
 
   toggleCounterStatus: (counterId) => {
-    const { counters } = get()
+    const { counters, selectedStallId } = get()
     const updated = counters.map(c => {
       if (c.id === counterId) {
         const newStatus = c.status === 'offline' ? 'idle' : 'offline'
@@ -187,6 +190,11 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
       }
       return c
     })
-    set({ counters: updated })
+    let loadBalanceResult = get().loadBalanceResult
+    if (selectedStallId) {
+      const result = findOptimalCounter(updated, selectedStallId)
+      loadBalanceResult = { counterId: result.counterId, reason: result.reason }
+    }
+    set({ counters: updated, loadBalanceResult })
   }
 }))

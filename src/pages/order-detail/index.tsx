@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { View, Text } from '@tarojs/components'
-import Taro, { useRouter } from '@tarojs/taro'
+import { useRouter } from '@tarojs/taro'
 import dayjs from 'dayjs'
 import styles from './index.module.scss'
 import { useOrderStore } from '@/store/orderStore'

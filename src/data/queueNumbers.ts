@@ -95,7 +95,7 @@ export const queueNumbers: QueueNumber[] = [
   {
     id: 'q9',
     number: 132,
-    prefix: 'A',
+    prefix: 'B',
     status: 'served',
     counterId: 'c2',
     orderId: 'o1',

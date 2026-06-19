@@ -69,10 +69,12 @@ export const calculateStallSales = (
   stallId: string,
   stallName: string,
   entries: LedgerEntry[],
-  tiers: CommissionTier[]
+  tiers: CommissionTier[],
+  baseSales: number = 0
 ): StallSales => {
   const stallEntries = entries.filter(e => e.stallId === stallId)
-  const monthlySales = stallEntries.reduce((sum, e) => sum + e.orderAmount, 0)
+  const ledgerSales = stallEntries.reduce((sum, e) => sum + e.orderAmount, 0)
+  const monthlySales = baseSales + ledgerSales
   const orderCount = stallEntries.length
 
   const currentTier = getCurrentTier(monthlySales, tiers)

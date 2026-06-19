@@ -30,8 +30,6 @@ const CounterDetailPage: React.FC = () => {
       })
   }, [queueNumbers, counterId])
 
-  const callingNumber = counterQueueNumbers.find(q => q.status === 'calling')
-
   if (!counter) {
     return (
       <View className={styles.pageContainer}>

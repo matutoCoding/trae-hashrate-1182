@@ -36,7 +36,7 @@ export const useLedgerStore = create<LedgerStore>((set, get) => ({
   getAllStallSales: () => {
     const { entries, tiers } = get()
     return stalls.map(stall =>
-      calculateStallSales(stall.id, stall.name, entries, tiers)
+      calculateStallSales(stall.id, stall.name, entries, tiers, stall.monthlySales)
     )
   },
 
@@ -44,7 +44,7 @@ export const useLedgerStore = create<LedgerStore>((set, get) => ({
     const { entries, tiers } = get()
     const stall = stalls.find(s => s.id === stallId)
     if (!stall) return null
-    return calculateStallSales(stallId, stall.name, entries, tiers)
+    return calculateStallSales(stallId, stall.name, entries, tiers, stall.monthlySales)
   },
 
   getEntriesByStall: (stallId) => {

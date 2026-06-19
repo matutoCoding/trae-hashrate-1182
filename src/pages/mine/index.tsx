@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { View, Text, Button } from '@tarojs/components'
+import { View, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import styles from './index.module.scss'
 import { useOrderStore } from '@/store/orderStore'
@@ -7,7 +7,7 @@ import { useLedgerStore } from '@/store/ledgerStore'
 
 const MinePage: React.FC = () => {
   const { orders } = useOrderStore()
-  const { getTotalStats, getAllStallSales } = useLedgerStore()
+  const { getTotalStats } = useLedgerStore()
 
   const stats = useMemo(() => {
     const totalStats = getTotalStats()
