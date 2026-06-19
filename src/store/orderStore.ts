@@ -15,6 +15,7 @@ interface OrderStore {
     stallId: string
     stallName: string
     items: Array<{ id: string; name: string; price: number; quantity: number; stallId: string; stallName: string }>
+    currentSales?: number
   }) => Order
 }
 
@@ -48,17 +49,17 @@ export const useOrderStore = create<OrderStore>((set, get) => ({
     set({ orders: updated })
   },
 
-  createOrder: ({ stallId, stallName, items }) => {
-    console.log('[OrderStore] 创建订单, stallId:', stallId)
+  createOrder: ({ stallId, stallName, items, currentSales }) => {
+    console.log('[OrderStore] 创建订单, stallId:', stallId, 'currentSales:', currentSales)
     const totalAmount = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
 
     const stall = stalls.find(s => s.id === stallId)
     const tiers = stall?.commissionTiers || []
-    const currentSales = stall?.monthlySales || 0
+    const salesForCalc = currentSales ?? stall?.monthlySales ?? 0
 
     const { platformCommission, stallIncome, commissionRate, tier } = calculateCommission(
       totalAmount,
-      currentSales,
+      salesForCalc,
       tiers
     )
 

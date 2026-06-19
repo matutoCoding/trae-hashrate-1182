@@ -12,6 +12,16 @@ const LedgerPage: React.FC = () => {
   const totalStats = getTotalStats()
   const allStallSales = getAllStallSales()
 
+  const sortedStallSales = useMemo(() => {
+    return [...allStallSales]
+      .sort((a, b) => b.monthlySales - a.monthlySales)
+      .map(salesData => {
+        const stall = stalls.find(s => s.id === salesData.stallId)
+        return stall ? { stall, salesData } : null
+      })
+      .filter(Boolean) as Array<{ stall: typeof stalls[0], salesData: typeof allStallSales[0] }>
+  }, [allStallSales, stalls])
+
   const recentEntries = useMemo(() => {
     return [...entries]
       .sort((a, b) => b.createdAt - a.createdAt)
@@ -48,9 +58,7 @@ const LedgerPage: React.FC = () => {
           <Text className={styles.sectionTitle}>档口销量排行</Text>
         </View>
 
-        {stalls.map((stall) => {
-          const salesData = allStallSales.find(s => s.stallId === stall.id)
-          if (!salesData) return null
+        {sortedStallSales.map(({ stall, salesData }) => {
           return (
             <View
               key={stall.id}

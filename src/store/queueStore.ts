@@ -112,9 +112,12 @@ export const useQueueStore = create<QueueStore>((set, get) => ({
     const qn = queueNumbers.find(q => q.id === queueNumberId)
     if (!qn || !qn.counterId) return
 
+    const targetCounter = counters.find(c => c.id === targetCounterId)
+    if (!targetCounter) return
+
     const updatedNumbers = queueNumbers.map(q => {
       if (q.id === queueNumberId) {
-        return { ...q, counterId: targetCounterId }
+        return { ...q, counterId: targetCounterId, prefix: targetCounter.prefix }
       }
       return q
     })

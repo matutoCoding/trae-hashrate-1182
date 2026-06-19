@@ -7,13 +7,14 @@ import { useQueueStore } from '@/store/queueStore'
 import { useOrderStore } from '@/store/orderStore'
 import { useLedgerStore } from '@/store/ledgerStore'
 import { stalls } from '@/data/stalls'
+import { findOptimalCounter } from '@/utils/loadBalance'
 import CounterCard from '@/components/CounterCard'
 import QueueStatus from '@/components/QueueStatus'
 
 const QueuePage: React.FC = () => {
   const { counters, queueNumbers, loadBalanceResult, setSelectedStall, takeNewNumber } = useQueueStore()
   const { createOrder } = useOrderStore()
-  const { generateEntryFromOrder } = useLedgerStore()
+  const { generateEntryFromOrder, entries } = useLedgerStore()
   const [selectedStall, setSelectedStallLocal] = useState<string | null>(null)
 
   const myQueueNumbers = useMemo(() => {
@@ -44,8 +45,19 @@ const QueuePage: React.FC = () => {
       return
     }
 
+    const lbResult = findOptimalCounter(counters, selectedStall)
+    if (!lbResult.counterId) {
+      Taro.showToast({ title: '暂时没有可用取餐口', icon: 'none', duration: 2000 })
+      return
+    }
+
     const stall = stalls.find(s => s.id === selectedStall)
     if (!stall) return
+
+    const ledgerSalesForStall = entries
+      .filter(e => e.stallId === stall.id)
+      .reduce((sum, e) => sum + e.orderAmount, 0)
+    const currentSales = stall.monthlySales + ledgerSalesForStall
 
     const mockItems = [
       {
@@ -61,7 +73,8 @@ const QueuePage: React.FC = () => {
     const order = createOrder({
       stallId: stall.id,
       stallName: stall.name,
-      items: mockItems
+      items: mockItems,
+      currentSales
     })
 
     generateEntryFromOrder({
@@ -70,7 +83,7 @@ const QueuePage: React.FC = () => {
       stallId: stall.id,
       stallName: stall.name,
       orderAmount: order.totalAmount,
-      currentSales: stall.monthlySales
+      currentSales
     })
 
     const queueNumber = takeNewNumber(stall.id, order.id)
