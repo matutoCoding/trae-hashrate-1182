@@ -1,0 +1,270 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0 0 40rpx;
+  min-height: 100vh;
+}
+
+.statsHeader {
+  background: linear-gradient(135deg, $color-commission 0%, $color-primary 100%);
+  padding: 48rpx $page-padding 80rpx;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.headerTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: 8rpx;
+}
+
+.headerSubtitle {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-lg;
+}
+
+.totalCard {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10rpx);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+}
+
+.totalLabel {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-xs;
+}
+
+.totalAmount {
+  font-size: 64rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-md;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.breakdownItem {
+  flex: 1;
+  text-align: center;
+}
+
+.breakdownValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.breakdownLabel {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4rpx;
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-top: -40rpx;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.moreBtn {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.stallCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+    opacity: 0.9;
+  }
+}
+
+.stallHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.stallImage {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  margin-right: $spacing-md;
+}
+
+.stallInfo {
+  flex: 1;
+}
+
+.stallName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.stallCategory {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.stallTier {
+  padding: 4rpx 12rpx;
+  background: $color-bg-tag;
+  border-radius: $radius-round;
+}
+
+.stallTierText {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.stallSales {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.salesAmount {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.salesLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.commissionRate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-commission;
+}
+
+.progressTrack {
+  height: 12rpx;
+  background: $color-bg-page;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $color-commission 0%, $color-primary 100%);
+  border-radius: $radius-round;
+}
+
+.progressInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $spacing-xs;
+}
+
+.progressInfoText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.ledgerList {
+  padding: 0 $page-padding;
+  margin-top: $spacing-lg;
+}
+
+.ledgerItem {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-sm;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+    opacity: 0.9;
+  }
+}
+
+.ledgerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.ledgerOrderNo {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.ledgerTier {
+  padding: 4rpx 12rpx;
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: $radius-round;
+}
+
+.ledgerTierText {
+  font-size: $font-size-xs;
+  color: $color-commission;
+  font-weight: $font-weight-medium;
+}
+
+.ledgerStall {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+}
+
+.ledgerAmountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+}
+
+.ledgerAmount {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.ledgerDetail {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  text-align: right;
+}
+
+.ledgerCommission {
+  color: $color-commission;
+  font-weight: $font-weight-medium;
+}

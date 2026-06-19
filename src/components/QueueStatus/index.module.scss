@@ -1,0 +1,89 @@
+@use '@/styles/variables.scss' as *;
+
+.queueStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
+  border-radius: $radius-lg;
+}
+
+.small {
+  padding: $spacing-md;
+
+  .prefix {
+    font-size: $font-size-lg;
+  }
+
+  .number {
+    font-size: $font-size-xxl;
+  }
+}
+
+.large {
+  padding: $spacing-xl;
+
+  .prefix {
+    font-size: $font-size-xl;
+  }
+
+  .number {
+    font-size: 96rpx;
+  }
+}
+
+.numberDisplay {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: $spacing-sm;
+}
+
+.prefix {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-right: 8rpx;
+}
+
+.number {
+  font-size: 64rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  letter-spacing: 4rpx;
+}
+
+.statusTag {
+  padding: 6rpx 20rpx;
+  border-radius: $radius-round;
+  background: rgba(255, 255, 255, 0.3);
+  margin-bottom: $spacing-sm;
+}
+
+.statusText {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+}
+
+.waitTime {
+  margin-top: $spacing-xs;
+}
+
+.waitTimeText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.counterInfo {
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  text-align: center;
+}
+
+.counterText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.9);
+}

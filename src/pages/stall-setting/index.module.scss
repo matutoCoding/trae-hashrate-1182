@@ -1,0 +1,205 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0 0 60rpx;
+  min-height: 100vh;
+}
+
+.stallHeader {
+  background: linear-gradient(135deg, $color-commission 0%, $color-primary 100%);
+  padding: 48rpx $page-padding 100rpx;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.stallInfo {
+  display: flex;
+  align-items: center;
+}
+
+.stallImage {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: $radius-lg;
+  margin-right: $spacing-lg;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.stallName {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+}
+
+.stallCategory {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-around;
+  margin-top: $spacing-xl;
+}
+
+.statItem {
+  text-align: center;
+  flex: 1;
+}
+
+.statValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.content {
+  padding: 0 $page-padding;
+  margin-top: -60rpx;
+}
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.cardTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.tierProgress {
+  margin-bottom: $spacing-md;
+}
+
+.tierLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.currentTier {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-commission;
+}
+
+.nextTier {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.progressTrack {
+  height: 16rpx;
+  background: $color-bg-page;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $color-commission 0%, $color-primary 100%);
+  border-radius: $radius-round;
+}
+
+.progressTip {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+  text-align: center;
+}
+
+.tierList {
+  border-top: 1rpx solid $color-divider;
+  padding-top: $spacing-md;
+}
+
+.tierItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-sm 0;
+  opacity: 0.5;
+
+  &.active {
+    opacity: 1;
+  }
+}
+
+.tierDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+  background: $color-border;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+
+  .active & {
+    background: $color-commission;
+    box-shadow: 0 0 0 6rpx rgba(139, 92, 246, 0.2);
+  }
+}
+
+.tierInfo {
+  flex: 1;
+}
+
+.tierName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.tierRange {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.tierRate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+
+  .active & {
+    color: $color-primary;
+  }
+}
+
+.tierLeft {
+  display: flex;
+  align-items: center;
+}
+
+.recentOrders {
+  margin-top: $spacing-lg;
+}
+
+.orderTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.emptyState {
+  padding: 48rpx 0;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

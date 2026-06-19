@@ -1,0 +1,172 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0 0 180rpx;
+  min-height: 100vh;
+}
+
+.heroSection {
+  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
+  padding: 48rpx $page-padding 80rpx;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.heroTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: 8rpx;
+}
+
+.heroSubtitle {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-xl;
+}
+
+.myQueueCard {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10rpx);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  text-align: center;
+}
+
+.myQueueEmpty {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: $font-size-md;
+}
+
+.myQueueLabel {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-sm;
+}
+
+.myQueueNumber {
+  font-size: 96rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  letter-spacing: 4rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.myQueueStatus {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 6rpx 20rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-text-white;
+  margin-bottom: $spacing-sm;
+}
+
+.myQueueInfo {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.contentSection {
+  padding: $spacing-lg $page-padding;
+  margin-top: -40rpx;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.stallScroll {
+  margin-bottom: $spacing-lg;
+}
+
+@include scroll-x-container;
+
+.stallList {
+  display: inline-flex;
+  gap: $spacing-sm;
+  padding: 4rpx 0;
+}
+
+.stallTag {
+  @include scroll-x-item(auto);
+  display: inline-flex;
+  align-items: center;
+  padding: 16rpx 28rpx;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  border: 2rpx solid $color-border;
+  white-space: nowrap;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+  }
+}
+
+.stallTagText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  .active & {
+    color: $color-text-white;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.countersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+}
+
+.balanceTip {
+  background: $color-bg-tag;
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-lg;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+}
+
+.balanceTipText {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+  flex: 1;
+}
+
+.bottomAction {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(255, 245, 240, 0) 0%, $color-bg-page 30%);
+}
+
+.takeNumberBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+
+  &.disabled {
+    background: $color-text-disabled;
+  }
+}
